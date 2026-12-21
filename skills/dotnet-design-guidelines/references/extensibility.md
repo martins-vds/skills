@@ -1,0 +1,8 @@
+# [Designing for extensibility](https://learn.microsoft.com/en-us/dotnet/standard/design-guidelines/designing-for-extensibility)
+
+- [Events and callbacks](https://learn.microsoft.com/en-us/dotnet/standard/design-guidelines/events-and-callbacks): For a single decision, try a delegate before requiring a subclass. For multiple observers, consider an event. Define reentrancy and handler failure behavior.
+- [Abstractions](https://learn.microsoft.com/en-us/dotnet/standard/design-guidelines/abstractions-abstract-types-and-interfaces): Write a consumer and an independent implementation before publishing the contract. Remove requirements that only the built-in implementation needs.
+- [Base classes](https://learn.microsoft.com/en-us/dotnet/standard/design-guidelines/base-classes-for-implementing-abstractions): Keep reusable implementation helpers separate from the minimum contract that consumers accept.
+- [Protected members](https://learn.microsoft.com/en-us/dotnet/standard/design-guidelines/protected-members): Treat each as a supported API. Expose narrow operations rather than writable internal state.
+- [Virtual members](https://learn.microsoft.com/en-us/dotnet/standard/design-guidelines/virtual-members): Keep validation outside overridable hooks. Avoid dispatching to an override before the derived constructor has initialized its fields.
+- [Unsealed classes](https://learn.microsoft.com/en-us/dotnet/standard/design-guidelines/unsealed-classes) and [sealing](https://learn.microsoft.com/en-us/dotnet/standard/design-guidelines/sealing): Test a derived type against documented invariants. Identify a concrete reason for restricting inheritance and check existing subclasses before changing it.
