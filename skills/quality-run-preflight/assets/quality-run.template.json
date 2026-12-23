@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "state": "preflight",
+  "purpose": null,
+  "scope": {"kind": null, "sources": [], "exclusions": [], "testProjects": [], "filters": []},
+  "inputs": {"sources": null, "dependencies": null, "configuration": null, "tests": null, "expandedSelection": null},
+  "runner": {"cwd": null, "argv": [], "versions": {}, "baselineEvidence": null},
+  "policy": {},
+  "optimizations": [],
+  "workers": {"requested": null, "observed": null, "comparisonEvidence": null},
+  "pilot": {"budgetSeconds": null, "setupSeconds": null, "executionSeconds": null, "cleanupSeconds": null, "classes": [], "projectedSeconds": null},
+  "decision": null,
+  "reports": [],
+  "outcomes": {},
+  "elapsedSeconds": null,
+  "notApplicable": {}
+}
