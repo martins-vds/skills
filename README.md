@@ -1,4 +1,6 @@
-# Agent skills
+# Agent skills and reusable instructions
+
+Use [instructions](#reusable-instructions) for standing rules and skills for task-specific workflows. Install either independently.
 
 [dotnet-design-guidelines](skills/dotnet-design-guidelines/SKILL.md) helps agents design and review public .NET library APIs. It includes seven original offline checklists with links to the [Framework Design Guidelines on Microsoft Learn](https://learn.microsoft.com/en-us/dotnet/standard/design-guidelines/).
 
@@ -33,7 +35,7 @@ npx skills add dotnet/skills --skill dotnet-test-runner test-review
 - [migrating-blazor-to-react](skills/migrating-blazor-to-react/SKILL.md): migrate a Blazor Server UI to React and ASP.NET Core APIs.
 - [migrating-java-to-django](skills/migrating-java-to-django/SKILL.md): plan and verify a Java to Django migration.
 
-## Install
+## Install skills
 
 From the project where you want to use the skill:
 
@@ -45,6 +47,49 @@ npx skills add martins-vds/skills --skill quality-run-preflight mutation-testing
 For an unpublished checkout, replace `martins-vds/skills` with the absolute path to the clone.
 
 Try asking: "Review our NuGet package's public APIs before release. Which changes would break existing callers?"
+
+## Reusable instructions
+
+Start with the [portable AGENTS.md template](instructions/AGENTS.md) for agents that read repository instructions. Merge it into your project's existing guidance or copy it to the repository root. Keep project commands, versions, thresholds and exceptions in the consuming repository.
+
+For GitHub Copilot, copy only the topics you want into `.github/instructions/`. Each file has its own `applyTo` patterns and works without the core template or any installed skills. Patterns select files, not tasks: for example, the review guidance matches all files but only asks for findings during reviews.
+
+| Topic | Default coverage |
+| --- | --- |
+| [Code review](instructions/copilot/code-review.instructions.md) | All files |
+| [Testing](instructions/copilot/testing.instructions.md) | Test directories and common .NET, JS/TS, Python and Java test names |
+| [Documentation](instructions/copilot/documentation.instructions.md) | Markdown and MDX |
+| [Security](instructions/copilot/security.instructions.md) | All files |
+| [Performance](instructions/copilot/performance.instructions.md) | C#, Java, Python, JS/TS and SQL |
+| [C#](instructions/copilot/csharp.instructions.md) | C# files |
+| [React](instructions/copilot/react.instructions.md) | JSX and TSX |
+| [Object-oriented design](instructions/copilot/oop-design-patterns.instructions.md) | C#, Java, Python and JS/TS |
+
+### Copy selected instructions
+
+Run this Bash example from the **receiving repository root** with a reviewed clone of `martins-vds/skills` in `../skills`. Change the source path or topic list as needed. Existing files and symlinks are skipped, not overwritten.
+
+```bash
+(
+  set -eu
+  source_dir=../skills/instructions
+  mkdir -p .github/instructions
+  copy_new() {
+    if [ -e "$2" ] || [ -L "$2" ]; then
+      printf 'Already exists; merge manually: %s\n' "$2"
+    else
+      cp "$1" "$2"
+    fi
+  }
+  copy_new "$source_dir/AGENTS.md" AGENTS.md
+  for topic in testing code-review security; do
+    file="$topic.instructions.md"
+    copy_new "$source_dir/copilot/$file" ".github/instructions/$file"
+  done
+)
+```
+
+Review overlapping rules with your existing `.github/copilot-instructions.md`, adjust patterns for your layout, and commit the selected files in your project. To update, compare the copies with a newer revision and merge deliberately. `npx skills add` installs skills, not these templates. See [GitHub's custom instruction guide](https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot) for client support.
 
 ## Add a skill
 
