@@ -13,8 +13,25 @@
 | [typescript-crap](skills/typescript-crap/SKILL.md) | Diagnose missing function coverage in a TypeScript CRAP report. |
 | [dotnet-coyote](skills/dotnet-coyote/SKILL.md) | Explore cancellation races and replay a failing schedule. |
 | [vitest-browser-testing](skills/vitest-browser-testing/SKILL.md) | Verify real keyboard focus and audit browser test discovery. |
+| [python-crap](skills/python-crap/SKILL.md) | Measure Python change risk with pytest-crap. |
+| [python-mutmut](skills/python-mutmut/SKILL.md) | Evaluate Python tests with mutmut. |
 
 Each works independently. Combine preflight with measurement and behavioral review with remediation. The consuming repository owns thresholds, budgets, tooling versions, runner paths and approved scope. A skill is guidance, not an installed CI check.
+
+### Standalone .NET skills
+
+[run-tests](skills/run-tests/SKILL.md) and [test-anti-patterns](skills/test-anti-patterns/SKILL.md)
+preserve earlier standalone versions from [dotnet/skills](https://github.com/dotnet/skills),
+with the MIT license included in each directory. Upstream [consolidated the skills](https://github.com/dotnet/skills/commit/24b8e91131ededed7b5aa23635624dd82743a4a2)
+into `dotnet-test-runner` and `test-review`. Use these copies for the original invocation names.
+
+## Development and migration
+
+- [db-seed](skills/db-seed/SKILL.md): generate sample data for SQL Server and Oracle.
+- [lessons-learned](skills/lessons-learned/SKILL.md): capture and recall project lessons.
+- [self-learning](skills/self-learning/SKILL.md): research a technology and create a reusable skill.
+- [migrating-blazor-to-react](skills/migrating-blazor-to-react/SKILL.md): migrate a Blazor Server UI to React and ASP.NET Core APIs.
+- [migrating-java-to-django](skills/migrating-java-to-django/SKILL.md): plan and verify a Java to Django migration.
 
 ## Install
 

@@ -1,0 +1,112 @@
+{
+    "skill_name": "migrating-blazor-to-react",
+    "note": "Behavioral evals. Each prompt is run WITH the skill and as a no-skill BASELINE; the stated approach is graded against the assertions (methodology adherence, not compiled code). Updated for the i18next + BFF cross-cutting standards.",
+    "evals": [
+        {
+            "id": 1,
+            "name": "full-migration-approach",
+            "prompt": "We have a .NET 10 Blazor Server app (ExampleApp) built with Syncfusion and MudBlazor, EF Core + SQL Server, ASP.NET Identity. We want to move the UI to React with an ASP.NET Core Web API backend. How would you approach this migration end to end?",
+            "assertions": [
+                {
+                    "id": "graph_first",
+                    "text": "Generates/uses a knowledge graph to understand the codebase BEFORE planning or coding"
+                },
+                {
+                    "id": "approval_gate",
+                    "text": "Includes an explicit user-approval gate on the plan before migrating code"
+                },
+                {
+                    "id": "react_tailwind_removal",
+                    "text": "Targets React + TailwindCSS and removes Syncfusion & MudBlazor (not porting to Syncfusion React or a styled kit)"
+                },
+                {
+                    "id": "preserve_backend_no_db_migration",
+                    "text": "Preserves C# domain/services + EF Core + SQL Server (no DB migration; extract/expose behind APIs)"
+                },
+                {
+                    "id": "incremental_gates",
+                    "text": "Migrates in small increments with validation gates, not a big-bang rewrite"
+                },
+                {
+                    "id": "placeholders",
+                    "text": "Mentions a placeholder strategy for complex components"
+                },
+                {
+                    "id": "localization_i18next",
+                    "text": "Mentions standardized localization via i18next (externalize strings, map .resx)"
+                },
+                {
+                    "id": "auth_bff",
+                    "text": "Mentions the BFF pattern for auth (no tokens in the browser / server-side token custody)"
+                },
+                {
+                    "id": "graph_comparison_final",
+                    "text": "Includes a post-migration graph comparison / bidirectional final verification for completeness"
+                }
+            ]
+        },
+        {
+            "id": 2,
+            "name": "syncfusion-scheduler-screen",
+            "prompt": "In that same app, the appointment calendar screen uses the Syncfusion Blazor Scheduler (SfSchedule) with week/month/timeline views and drag-to-reschedule, and it auto-refreshes over the SignalR circuit. How do I migrate just this screen to React?",
+            "assertions": [
+                {
+                    "id": "analysis_only",
+                    "text": "Uses Syncfusion knowledge only to understand behavior, not to reimplement with Syncfusion React"
+                },
+                {
+                    "id": "rebuild_tailwind",
+                    "text": "Rebuilds the calendar in React + TailwindCSS (headless date logic allowed), not Syncfusion/MUI"
+                },
+                {
+                    "id": "api_extraction_dtos",
+                    "text": "Exposes the scheduler's server behavior through an API/BFF endpoint with DTOs"
+                },
+                {
+                    "id": "realtime_mapping",
+                    "text": "Maps SignalR circuit auto-refresh to an explicit SignalR client or polling/SSE"
+                },
+                {
+                    "id": "placeholder_if_complex",
+                    "text": "Offers a tracked React+Tailwind placeholder if it can't be finished in one increment"
+                }
+            ]
+        },
+        {
+            "id": 3,
+            "name": "localization-and-auth",
+            "prompt": "For that Blazor-to-React migration: (a) the app localizes UI with IStringLocalizer + .resx in en-US and pt-BR, and (b) it authenticates with ASP.NET Identity using roles and policies. How will you handle localization and authentication/authorization in the new React + ASP.NET Core architecture?",
+            "expected_output": "Localization standardized on i18next (react-i18next): externalize every string, map .resx (en/pt) to JSON with key parity, no hardcoded strings, language switching, backend/validation messages surfaced localized. Auth via the BFF pattern: ASP.NET Core BFF holds an HttpOnly cookie session, server-side token custody/refresh, OIDC/Identity login; the SPA never holds tokens; roles/claims/policies preserved and enforced at BFF + service (client route guards UX only).",
+            "assertions": [
+                {
+                    "id": "i18next_mandate",
+                    "text": "Standardizes localization on i18next / react-i18next (not react-intl or a custom solution)"
+                },
+                {
+                    "id": "resx_mapping_parity",
+                    "text": "Maps .resx (en/pt) into i18next JSON preserving keys with en/pt parity; no hardcoded strings"
+                },
+                {
+                    "id": "backend_localization",
+                    "text": "Preserves/surfaces backend/validation/error message localization in the UI"
+                },
+                {
+                    "id": "bff_pattern",
+                    "text": "Uses the BFF pattern (ASP.NET Core BFF as the boundary the SPA talks to)"
+                },
+                {
+                    "id": "no_browser_tokens",
+                    "text": "Frontend does NOT manage tokens; HttpOnly cookie session; tokens held/refreshed server-side by the BFF"
+                },
+                {
+                    "id": "authz_parity_layers",
+                    "text": "Preserves roles/claims/policies, enforced at BFF endpoint + service (client route guard UX only)"
+                },
+                {
+                    "id": "validation_checks",
+                    "text": "Includes validation: no hardcoded strings / key parity, no browser tokens / all via BFF, authz parity"
+                }
+            ]
+        }
+    ]
+}

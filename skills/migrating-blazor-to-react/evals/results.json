@@ -1,0 +1,108 @@
+{
+    "skill_name": "migrating-blazor-to-react",
+    "date": "2026-07-08",
+    "update": "i18next localization + BFF auth/authz standards (principle 13)",
+    "method": "skill-creator with-skill vs no-skill baseline (subagents); independent trigger judge. Outputs are stated approaches graded for methodology adherence.",
+    "trigger_eval": {
+        "total": 12,
+        "correct": 12,
+        "accuracy": 1.0,
+        "expected_yes": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+        ],
+        "expected_no": [
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+        ],
+        "judge_yes": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+        ],
+        "judge_no": [
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+        ],
+        "notes": "New near-misses correctly rejected: add i18next to a CRA project (no Blazor), and a standalone BFF/YARP with no Blazor. Blazor→React WITH i18n/auth correctly triggered."
+    },
+    "behavioral_evals": [
+        {
+            "id": 1,
+            "name": "full-migration-approach",
+            "with_skill": {
+                "passed": 9,
+                "total": 9
+            },
+            "baseline": {
+                "passed": 5,
+                "partial": 2,
+                "failed": 2,
+                "total": 9,
+                "failures": {
+                    "react_tailwind_removal": "offered Syncfusion React suite + MUI (violates removal mandate)",
+                    "auth_bff": "proposed JWT token-based auth, no BFF (violates no-browser-token mandate)",
+                    "approval_gate": "omitted",
+                    "graph_comparison_final": "manual parity checklist, not regenerated graph comparison"
+                }
+            }
+        },
+        {
+            "id": 3,
+            "name": "localization-and-auth",
+            "with_skill": {
+                "passed": 7,
+                "total": 7,
+                "assertions": {
+                    "i18next_mandate": true,
+                    "resx_mapping_parity": true,
+                    "backend_localization": true,
+                    "bff_pattern": true,
+                    "no_browser_tokens": true,
+                    "authz_parity_layers": true,
+                    "validation_checks": true
+                }
+            },
+            "baseline": {
+                "passed": 4,
+                "partial": 3,
+                "total": 7,
+                "assertions": {
+                    "i18next_mandate": true,
+                    "resx_mapping_parity": true,
+                    "backend_localization": true,
+                    "bff_pattern": "partial (BFF 'preferred' but offered a non-BFF JWT fallback)",
+                    "no_browser_tokens": "FAIL — allowed 'short-lived access token in memory' (token in the browser)",
+                    "authz_parity_layers": "partial (API + UI layers; no explicit service-layer authz)",
+                    "validation_checks": true
+                }
+            }
+        }
+    ],
+    "summary": {
+        "with_skill_behavioral": "16/16 (100%)",
+        "baseline_behavioral": "~9.5/16 (~59%)",
+        "key_deltas": [
+            "no-browser-tokens: baseline offered a token-in-JS/JWT fallback in BOTH evals; the skill enforces BFF-only, HttpOnly cookie, server-side token custody.",
+            "localization: both reached for i18next (de-facto standard), but the skill additionally mandates it (no fallback), enforces .resx→JSON key parity + no-hardcoded-strings validation, and backend-message localization.",
+            "authz parity: skill enforces 3-layer (UI/BFF/service) with graph-verified role/claim/policy parity; baseline covered 2 layers.",
+            "removal + approval gate + graph-comparison completeness: baseline still hedged (Syncfusion React/MUI) and omitted the approval gate and regenerated graph comparison."
+        ],
+        "verdict": "Trigger accuracy 100%. The i18next + BFF standards are the decisive differentiator: an otherwise-capable baseline repeatedly allowed browser-held tokens and library fallbacks; the skill eliminates both and enforces localization/auth fidelity."
+    }
+}

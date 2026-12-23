@@ -1,0 +1,66 @@
+{
+    "skill_name": "migrating-blazor-to-react",
+    "note": "Triggering evals. should_trigger=true means this skill should win over competing skills; false is a near-miss where another skill (or none) fits better. Triggering scope is unchanged by the i18next/BFF update.",
+    "queries": [
+        {
+            "id": 1,
+            "query": "we're on blazor server with syncfusion grids and mudblazor and the circuit disconnects are killing us. i want a proper react spa talking to a .net api instead. where do i even start?",
+            "should_trigger": true
+        },
+        {
+            "id": 2,
+            "query": "can you help me pull our C# services out of the Blazor UI and expose them as web APIs so a React front end can call them?",
+            "should_trigger": true
+        },
+        {
+            "id": 3,
+            "query": "management wants us off Syncfusion licensing — rebuild the whole clinic UI in react + tailwind but keep the sql server database and the business logic",
+            "should_trigger": true
+        },
+        {
+            "id": 4,
+            "query": "turn our example-app blazor app into a react frontend",
+            "should_trigger": true
+        },
+        {
+            "id": 5,
+            "query": "we want to split the Blazor Server monolith into a React SPA + ASP.NET Core API without losing any screens or workflows",
+            "should_trigger": true
+        },
+        {
+            "id": 6,
+            "query": "migrate our blazor + syncfusion app to react and we need proper i18n and a secure auth setup that doesn't put tokens in the browser",
+            "should_trigger": true
+        },
+        {
+            "id": 7,
+            "query": "our Blazor Server app has a slow Syncfusion grid — how do I virtualize it and fix the rendering performance?",
+            "should_trigger": false
+        },
+        {
+            "id": 8,
+            "query": "scaffold a brand-new React + Tailwind admin dashboard from scratch for a new product",
+            "should_trigger": false
+        },
+        {
+            "id": 9,
+            "query": "migrate our Java Spring + Oracle app to Python on Django",
+            "should_trigger": false
+        },
+        {
+            "id": 10,
+            "query": "help me add i18next to my existing create-react-app project",
+            "should_trigger": false
+        },
+        {
+            "id": 11,
+            "query": "upgrade our Blazor Server app from .NET 8 to .NET 10 and update the NuGet packages",
+            "should_trigger": false
+        },
+        {
+            "id": 12,
+            "query": "set up a standalone BFF/YARP proxy in front of my existing React and API — no Blazor involved",
+            "should_trigger": false
+        }
+    ]
+}
