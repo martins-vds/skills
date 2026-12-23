@@ -174,9 +174,9 @@ these. Full rationale and usage notes for each are in
 | 5 | XML docs for the new public API surface | `csharp-docs` |
 | 5 | NuGet package management for new projects | `nuget-manager` |
 | 6 | Capture Blazor golden behavior | existing xUnit suite + `csharp-xunit` |
-| 6 | Coverage measurement + gap-driven test loop | `run-tests` + coverage collection |
+| 6 | Coverage measurement + gap-driven test loop | `dotnet-test-runner` + coverage collection |
 | 6 | xUnit test authoring (API + preserved services) | `csharp-xunit` |
-| 6 | Detect test smells / flakiness | `test-anti-patterns` |
+| 6 | Read-only review of test quality and flakiness | `test-review` |
 | 6 | Test-data seeding for SQL Server integration tests | `db-seed` |
 | 6 | Diagnose failures methodically | `systematic-debugging` |
 | 6 | Prove claims before stating them | `verification-before-completion` |
@@ -317,9 +317,9 @@ principle 10). Review data access with `ef-core` / `optimizing-ef-core-queries` 
 ### Phase 6 — Continuous testing & validation (coverage-driven, graph-informed)
 
 **Measure-first and evidence-based — never test on guesswork.** Spine: **measure coverage first**
-(`run-tests` with coverage collection) → **graph-map** each gap → **learn from + transcribe legacy
+(`dotnet-test-runner` with coverage collection) → **graph-map** each gap → **learn from + transcribe legacy
 tests** (the existing xUnit suite — preserve intent) → **targeted tests** per uncovered path for the
-new API + preserved services (`csharp-xunit`; watch `test-anti-patterns`) → **real-dependency
+new API + preserved services (`csharp-xunit`) → **read-only review** (`test-review`) → **real-dependency
 integration via Docker Compose — no mocks — + seed updates** (`db-seed` for SQL Server) →
 **re-measure** until maximized. Coverage spans **unit, integration, and external-system** tests:
 every external system the source uses (Refit/BrasilAPI/IBGE, email/SendGrid, PIX, PDF, CSV) is

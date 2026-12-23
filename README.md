@@ -18,12 +18,12 @@
 
 Each works independently. Combine preflight with measurement and behavioral review with remediation. The consuming repository owns thresholds, budgets, tooling versions, runner paths and approved scope. A skill is guidance, not an installed CI check.
 
-### Standalone .NET skills
+For .NET test commands and read-only test reviews, install the maintained
+skills directly from [dotnet/skills](https://github.com/dotnet/skills):
 
-[run-tests](skills/run-tests/SKILL.md) and [test-anti-patterns](skills/test-anti-patterns/SKILL.md)
-preserve earlier standalone versions from [dotnet/skills](https://github.com/dotnet/skills),
-with the MIT license included in each directory. Upstream [consolidated the skills](https://github.com/dotnet/skills/commit/24b8e91131ededed7b5aa23635624dd82743a4a2)
-into `dotnet-test-runner` and `test-review`. Use these copies for the original invocation names.
+```sh
+npx skills add dotnet/skills --skill dotnet-test-runner test-review
+```
 
 ## Development and migration
 

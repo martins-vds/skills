@@ -31,7 +31,7 @@ coverage "enough" without measurement.
 ## 1. Measure coverage first (MANDATORY, before any test generation)
 
 ```bash
-# API + preserved services (xUnit). Use the run-tests skill to detect platform/filters.
+# API + preserved services (xUnit). Use dotnet-test-runner to detect platform/filters.
 dotnet test <API_TEST_DIR> --collect:"XPlat Code Coverage" --results-directory test-results
 
 # React frontend (the configured runner — e.g., Vitest/Jest)
@@ -90,7 +90,7 @@ branch, or path from step 1:
   authorization outcomes (each role/policy the Blazor page enforced), and error paths.
 - **Preserved-service tests** — any gap not already covered by the legacy suite.
 - **React tests** — component rendering, hook behavior, form validation/state transitions, and
-  error/loading/empty states; watch `test-anti-patterns` (no assertion-free tests, no over-mocking,
+  error/loading/empty states; use `test-review` for read-only review (no assertion-free tests, no over-mocking,
   no snapshot-only coverage).
 
 Justify every test by (a) coverage data, (b) graph understanding, (c) legacy behavior where

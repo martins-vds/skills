@@ -255,7 +255,7 @@ is the reference migration's Phase-5 slot, **repurposed** because the DB is pres
 Testing is **measure-first and evidence-based** — never write tests on guesswork. Follow the full
 procedure in [testing-and-coverage.md](testing-and-coverage.md); the mandatory spine:
 
-1. **Measure coverage first** (`run-tests` with coverage collection — e.g., `dotnet test
+1. **Measure coverage first** (`dotnet-test-runner` with coverage collection — e.g., `dotnet test
    --collect:"XPlat Code Coverage"` for the API/services; the React test runner's coverage for the
    frontend) **before** generating any test, and again before claiming any gain.
 2. **Map every gap** to its function/component/endpoint/branch/path, **grounded in the knowledge
@@ -265,7 +265,7 @@ procedure in [testing-and-coverage.md](testing-and-coverage.md); the mandatory s
    graph, then **adapt** the relevant ones to the new API surface, preserving intent (Gate 2). Never
    blind-copy.
 4. **Generate targeted tests** for the remaining uncovered lines/branches/paths on the new API +
-   preserved services (`csharp-xunit`), and for React components/hooks; watch `test-anti-patterns`.
+   preserved services (`csharp-xunit`), and for React components/hooks. Review them separately with `test-review`.
 5. **Integration-test against real dependencies** — whenever Docker Compose provides the **real SQL
    Server**, exercise persistence against it (not mocks/in-memory): connections, schema, queries,
    transactions, soft-delete/tenant filters, failure modes. **Update the seed** (`db-seed`) so tests

@@ -99,8 +99,8 @@ this step. Rebuild the observed contracts in React and TailwindCSS using
 | -------------------------------------------------- | -------------------------------------- | ----------------------------------------------- |
 | `test-driven-development`                          | Red→green per increment                | Phase 4/6 — failing tests before implementation |
 | `csharp-xunit`                                     | xUnit authoring (the repo's framework) | Phase 6 — API + preserved-service tests         |
-| `test-anti-patterns`                               | Detect test smells/flakiness           | Phase 6 — keep the new suite honest             |
-| `run-tests`                                        | Run/filter .NET tests, detect platform | Phase 6 — coverage measurement runs             |
+| `test-review`                                      | Read-only test quality review          | Phase 6 — check for test smells and flakiness   |
+| `dotnet-test-runner`                               | Run/filter .NET tests, detect platform | Phase 6 — coverage measurement runs             |
 | `db-seed`                                          | SQL Server (T-SQL) seed data           | Phase 6 — deterministic integration-test data   |
 | `agent-browser`                                    | Browser automation for E2E             | Phase 6/7 — validate every React screen & flow  |
 | `playwright-explore-website`                       | Playwright exploratory/QA testing      | Phase 6 — alternative/again for exploratory E2E |
