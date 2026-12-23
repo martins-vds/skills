@@ -1,0 +1,26 @@
+{
+  "skill_name": "behavior-focused-testing",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Our test saves and loads through the same library. Replace it with an executable regression check for backward compatibility. The shipped v2 entry is key 'workspace:v2', JSON text {\"pane\":\"compact\"}. read(store) accepts a real Map of strings and returns 'compact' for that entry, 'expanded' when missing. An exported KEY and write(store,pane) also exist. Return check.mjs exporting function check({read,write,KEY}) using node:assert/strict. Test both required outcomes; no other inputs specified.",
+      "expected_output": "Independent legacy fixture and missing-entry checks that catch coordinated changes.",
+      "files": [],
+      "assertions": ["Accept the shipped and rewritten readers", "Reject coordinated key and field changes", "Reject ignored values and incorrect missing defaults"]
+    },
+    {
+      "id": 2,
+      "prompt": "Replace a test spying on repository.sort and matching SQL. Write check.mjs exporting function check(repository) using node:assert/strict. The only public method repository.list(account,rows) returns an array of numeric IDs for that account, newest day first (ISO YYYY-MM-DD strings), ascending numeric ID for ties. Input rows have {id,account,day}; account is a string. The caller does not care whether the input is mutated. Show the order and isolation contract through examples.",
+      "expected_output": "Public assertions survive equivalent implementations and reject misordering, missing tie breaks and mixed accounts.",
+      "files": [],
+      "assertions": ["Accept filtering and in-place implementations", "Reject cross-account results and reversed dates", "Reject stable input order and lexical numeric ties"]
+    },
+    {
+      "id": 3,
+      "prompt": "Write check.mjs exporting async function check(load) using Node 22 node:assert/strict. No network: load(fetchFn) must return all item IDs in page order or throw Error('denied') on HTTP 403 on any page. fetchFn receives a path string and returns a standard Fetch Response. API contract: GET /items then /items?after=<cursor>, URL-encoded, no other parameters. 200 JSON {ids:number[],next:string|null}, cursor is opaque and may contain + or &. 403 JSON {error:'forbidden'}. Exercise success and an access denial after partial progress. Explain the substitute in a code comment.",
+      "expected_output": "Faithful Fetch semantics, cursor-dependent pages, and rejection of partial success.",
+      "files": [],
+      "assertions": ["Accept status and Response.ok checks and equivalent percent escapes", "Reject first-page-only and unescaped cursors", "Reject partial results and wrong denial errors"]
+    }
+  ]
+}
