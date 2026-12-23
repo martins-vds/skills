@@ -1,6 +1,22 @@
 # Crap4CSharp CLI
 
-Check [upstream](https://github.com/martins-vds/crap4csharp) and local `dotnet tool run crap4csharp -- --help`. Restore a missing local tool using the project's approved procedure. For versions supporting these flags, adapt this Bash example to discovered paths and policy:
+Check [upstream](https://github.com/martins-vds/crap4csharp) and local `dotnet tool run crap4csharp -- --help`. Restore a missing local tool using the project's approved procedure.
+
+## Verify the owner first
+
+For each candidate production project, inspect evaluated compile items on a supported SDK:
+
+```bash
+dotnet msbuild "$project" -getItem:Compile
+```
+
+Match `FullPath` to the physical file, not its logical `Link`. Repeat for relevant configurations and target frameworks if inclusion is conditional. Record each owner and its contributing suites. This establishes compilation, not analyzer support.
+
+In 1.1.0, neither changing test selectors nor repeating the same physical path switches production owners. There is no `--project` option. If multiple projects compile the same file, or the preview resolves an unrelated project, withhold the affected gate. Report the missing attribution and require a validated owner-aware runner or compatible tool version. Do not omit the file, copy it into another project, or count one report twice.
+
+## Preview an unambiguous owner
+
+For versions supporting these flags, adapt this Bash example to discovered paths and policy:
 
 ```bash
 args=("$sourceFile" --test-project "$unitProject" --test-project "$integrationProject" --all-tests --crap-threshold "$limit")
