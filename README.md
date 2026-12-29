@@ -10,15 +10,14 @@ Use [instructions](#reusable-instructions) for standing rules and skills for tas
 | --- | --- |
 | [behavior-focused-testing](skills/behavior-focused-testing/SKILL.md) | Would these tests catch a wrong result after a refactor? |
 | [quality-run-preflight](skills/quality-run-preflight/SKILL.md) | Check whether this expensive run is ready and estimate its cost. |
-| [mutation-testing](skills/mutation-testing/SKILL.md) | Investigate Stryker survivors and verify the report. |
+| [mutation-testing](skills/mutation-testing/SKILL.md) | Investigate Stryker or mutmut survivors and verify the report. |
 | [dotnet-crap](skills/dotnet-crap/SKILL.md) | Measure C# change risk across multiple projects. |
 | [typescript-crap](skills/typescript-crap/SKILL.md) | Diagnose missing function coverage in a TypeScript CRAP report. |
 | [dotnet-coyote](skills/dotnet-coyote/SKILL.md) | Explore cancellation races and replay a failing schedule. |
 | [vitest-browser-testing](skills/vitest-browser-testing/SKILL.md) | Verify real keyboard focus and audit browser test discovery. |
 | [python-crap](skills/python-crap/SKILL.md) | Measure Python change risk with pytest-crap. |
-| [python-mutmut](skills/python-mutmut/SKILL.md) | Evaluate Python tests with mutmut. |
 
-Each works independently. Combine preflight with measurement and behavioral review with remediation. The consuming repository owns thresholds, budgets, tooling versions, runner paths and approved scope. A skill is guidance, not an installed CI check.
+Each works independently. `python-mutmut` is a deprecated alias; Python mutation testing is part of `mutation-testing`. Combine preflight with measurement and behavioral review with remediation. The consuming repository owns thresholds, budgets, tooling versions, runner paths and approved scope. A skill is guidance, not an installed CI check.
 
 For .NET test commands and read-only test reviews, install the maintained
 skills directly from [dotnet/skills](https://github.com/dotnet/skills):
