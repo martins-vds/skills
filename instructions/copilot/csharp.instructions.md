@@ -12,4 +12,4 @@ applyTo: "**/*.cs"
 - When using EF Core, keep filters and projections in the database, use no-tracking reads when appropriate and avoid overlapping operations on a single context. Verify relational constraints with the relevant database engine.
 - Preserve public exception, serialization and compatibility contracts. Document non-obvious requirements and test observable behavior through supported entry points.
 
-Optional skills: `dotnet-design-guidelines` for public APIs, `dotnet-test-runner` for runner selection, `dotnet-coyote` for task interleavings and `dotnet-crap` for change-risk gates.
+Optional skills: `dotnet-design-guidelines` for public APIs, `dotnet-test-runner` for runner selection, `dotnet-coyote` for task interleavings and `crap-analysis` for change-risk gates.

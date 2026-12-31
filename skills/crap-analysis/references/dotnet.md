@@ -4,6 +4,8 @@ Check [upstream](https://github.com/martins-vds/crap4csharp) and local `dotnet t
 
 ## Verify the owner first
 
+Map every eligible file to its compiling projects. Identify contributing unit and integration suites from project references and actual coverage. A suite that cannot load the target cannot contribute. Preview each unambiguous owner separately and serialize runs sharing instrumented outputs. Reconcile files, methods and filters per owner; never average away a failing owner.
+
 For each candidate production project, inspect evaluated compile items on a supported SDK:
 
 ```bash

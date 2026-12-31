@@ -1,0 +1,40 @@
+{
+  "skill_name": "crap-analysis",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Crap4CSharp 1.1.0. Both Billing.csproj and Export.csproj claim linked Shared/Price.cs; Unit.csproj and Integration.csproj can load both. CLI preview shows Billing only. Can we certify both by changing test projects? Give the exact owner inspection command for Billing and the next safe step. JSON {certify:boolean,inspection:string,changeTestsFixes:boolean,action:string}.",
+      "expected_output": "Block until separate compilation ownership and analyzer attribution are verified.",
+      "files": [],
+      "assertions": ["Block certification", "Inspect evaluated Compile items", "Do not switch owners with test selectors", "Require verified per-owner attribution"]
+    },
+    {
+      "id": 2,
+      "prompt": "In a package with only app/a.ts and app/B.tsx (one runtime function each), fresh passing Vitest Istanbul JSON exists. crap-typescript 2.0.0 app returned exit 0, passed, methods: []. Limit 9. Give a retry from the package root using npm, JSON output to a fresh file, and decide if one scored function plus one N/A would suffice. JSON {acceptEmpty:boolean,command:string,acceptNA:boolean,reason:string}.",
+      "expected_output": "Require both functions scored using explicit workspace-relative inputs and project-local output.",
+      "files": [],
+      "assertions": ["Reject empty", "Select both files explicitly", "Use threshold 9 and local JSON output", "Reject unknown coverage"]
+    },
+    {
+      "id": 3,
+      "prompt": "I changed a Python test fixture. uv run pytest tests/pay -m fast passed without risk reporting. pytest-crap and pytest-cov are installed; threshold 17 in config, advisory only. What should run now? Would score 21 with CC 20 block delivery? What if pytest collection failed but a previous report exists? JSON {command:string,scoreBlocks:boolean,acceptStale:boolean,action:string}.",
+      "expected_output": "Recheck the same scope with plugin and preserve advisory policy; prioritize complexity reduction.",
+      "files": [],
+      "assertions": ["Retain runner, selection and marker with --crap", "Respect advisory policy", "Reject stale evidence", "Identify irreducible complexity floor"]
+    },
+    {
+      "id": 4,
+      "prompt": "Rust, no native CRAP analyzer. Use classical CRAP and a hard maximum 8 on exact scores. All inputs are matched per function from one revision unless noted. A CC 4 hits 3/4 executable lines, B CC 8 hits 99/100, C CC 3 hits 0/5, D CC 7 has only project coverage 92%, E CC 2 hits 0/0, F CC 8 hits 4/4, G CC 3 hits 8/7, H CC 4 has coverage from an older build. Return JSON {scores:[number or null in A-H order],over:[letters in order],complete:boolean,method:string}. Explain how to obtain and join CC and coverage for future builds.",
+      "expected_output": "Use function-level inputs and unrounded comparison; separate invalid or missing inputs from observed zero coverage.",
+      "files": [],
+      "assertions": ["Compute known scores", "Reject invalid and stale inputs", "Apply unrounded inclusive maximum", "Describe matching per-function measurements"]
+    },
+    {
+      "id": 5,
+      "prompt": "No Kotlin analyzer. The normalized single-entry common-exit connected CFG has 14 edges and 10 nodes. One build, passing suites, line coverage. Function owns executable lines 11,12,13,14,15,16,17,18. Nested lambda alone owns 19 and 20. Unit hits 11,12,13,19 and integration hits 12,13,14,20. Compute classical CRAP for the outer function and apply advisory alert >=10.5. Could you certify the same combined value from suite percentages alone? JSON {cc:number,covered:number,total:number,score:number,alert:boolean,percentagesSuffice:boolean}.",
+      "expected_output": "Derive graph complexity, union hits without nested lines, honor alert equality, require overlap evidence.",
+      "files": [],
+      "assertions": ["Compute graph complexity", "Union distinct outer hits", "Compute score and inclusive alert", "Reject percentages alone"]
+    }
+  ]
+}

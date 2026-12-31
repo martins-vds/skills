@@ -12,4 +12,4 @@ applyTo: "**/test/**,**/tests/**,**/__tests__/**,**/*Tests.cs,**/*Test.cs,**/*Te
 - Keep cases independent. Isolate writable resources, control clocks and await observable milestones rather than sleeping. Include negative cases where incorrect success would matter.
 - Check that the intended cases actually ran. For coverage or mutation claims, verify source and test selection, current inputs, complete reports and the project's thresholds. Missing results, zero applicable cases and interrupted runs do not establish a pass.
 
-Optional skills: `behavior-focused-testing` for test design, `quality-run-preflight` for expensive runs and `mutation-testing` for survivor analysis.
+Optional skills: `behavior-focused-testing` for test design, `quality-run-preflight` for expensive runs, `crap-analysis` for function-level change risk and `mutation-testing` for survivor analysis.

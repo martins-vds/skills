@@ -1,5 +1,7 @@
 # Vitest and crap-typescript
 
+Locate the owning workspace, Node engine, package manager, coverage provider and local analyzer. Ordinary coverage does not enforce CRAP without a plugin or separate step. Check both statement and branch coverage: an analyzer using the lower fraction can flag fully executed statements with untested branches.
+
 Check the installed [analyzer](https://github.com/fabian-barney/crap-typescript) and runner help. Example for npm with a Vitest coverage script, from the package directory:
 
 ```bash

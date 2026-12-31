@@ -1,9 +1,3 @@
----
-name: python-crap
-description: "Run Change Risk Anti-Patterns (CRAP) analysis with pytest-crap for Python work. Use this skill whenever Python production code is written or changed, whenever Python tests are run, or whenever the user asks about complexity, coverage, risky functions, testing priorities, or CRAP scores. Trigger even if the user does not explicitly request CRAP analysis: Python edits and pytest execution should include it as part of validation."
-compatibility: Requires Python 3.10+, pytest 7+, pytest-cov, and pytest-crap. Requires shell access to run the project's existing Python package manager and pytest workflow.
----
-
 # Python CRAP analysis
 
 Use `pytest-crap` to expose functions that combine high cyclomatic complexity with weak test coverage. Treat the report as a prioritization aid, not as a replacement for test results or engineering judgment.
@@ -27,7 +21,7 @@ If tests were already run without CRAP reporting during the current task, rerun 
 
 2. Ensure the required development dependencies are present:
    - Required packages are `pytest-crap` and `pytest-cov`.
-   - If either is missing, add it as a development/test dependency using the repository's established package manager and dependency grouping.
+   - If either is missing and dependency changes are authorized, add it as a development/test dependency using the repository's established package manager and dependency grouping. Otherwise report the blocker.
    - Update the corresponding lockfile through the package manager.
    - Do not install globally or invent a second package-management workflow.
    - `pytest-crap` requires Python 3.10+ and pytest 7+; surface an incompatible project version instead of forcing an unsafe upgrade.
@@ -52,7 +46,7 @@ If tests were already run without CRAP reporting during the current task, rerun 
 
 5. Interpret the result correctly:
    - Test failures, collection errors, and command failures block successful completion.
-   - A high CRAP score is advisory and does not by itself fail the task.
+   - A high CRAP score is advisory unless repository policy explicitly enforces a gate.
    - Prioritize functions at or above the configured threshold.
    - Use the function, file, and folder tables to distinguish isolated risky functions from concentrated problem areas.
    - Recommend focused tests when low coverage is the main driver, simplification when cyclomatic complexity is the main driver, or both when both are high.
@@ -70,15 +64,7 @@ Keep the report concise and include:
 
 Do not claim CRAP validation succeeded when the plugin did not run, coverage data was unavailable, or pytest failed. When the console output is truncated, report only values you can verify and point to the saved test output if available.
 
-## CRAP reference
-
-For a function `m`:
-
-```text
-CRAP(m) = CC(m)^2 * (1 - coverage(m))^3 + CC(m)
-```
-
-General interpretation:
+## Illustrative bands, not gates
 
 | Score | Interpretation |
 | ---: | --- |
