@@ -1,0 +1,14 @@
+{
+  "name": "martins-vds",
+  "owner": {
+    "name": "martins-vds"
+  },
+  "plugins": [
+    {
+      "name": "martins-skills",
+      "source": "./",
+      "version": "1.0.0",
+      "description": "Engineering skills for behavior-focused testing, change risk, mutation testing, .NET design, database seeding, migrations and team learning."
+    }
+  ]
+}

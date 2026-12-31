@@ -2,6 +2,38 @@
 
 Use [instructions](#reusable-instructions) for standing rules and skills for task-specific workflows. Install either independently.
 
+## Install the Copilot plugin
+
+Install **martins-skills** from the `martins-vds` marketplace to get all 12 skills in one step. This is an agent plugin, not a VSIX extension. It does not enable the [instruction templates](#reusable-instructions), add hooks or install development tools. If you only want selected skills, use [individual installation](#install-skills) instead.
+
+Marketplace source: `https://github.com/martins-vds/skills.git`
+
+### VS Code
+
+1. Run **Chat: Manage Plugin Marketplaces** from the Command Palette.
+2. Choose **Add Marketplace...** and paste the marketplace source above.
+3. Open **Customize** from Chat, select **Browse**, search for `martins-skills` and select **Install**.
+
+If the command is missing, check that VS Code is current and `chat.plugins.enabled` is enabled.
+
+### GitHub Copilot app
+
+1. Open **Customize** in the sidebar. Select the marketplace settings control next to the marketplace dropdown.
+2. Add the GitHub repository `martins-vds/skills` or paste the marketplace source above.
+3. In **Browse**, search for `martins-skills` and select **Install**.
+
+In either client, check that the plugin is enabled and start a new chat. Try: "Use behavior-focused-testing to review my regression tests." Organization policies can restrict plugin installation.
+
+### Copilot CLI
+
+```sh
+copilot plugin marketplace add martins-vds/skills
+copilot plugin install martins-skills@martins-vds
+copilot plugin list
+```
+
+The [plugin manifest](plugin.json) uses Agent Plugins 1.0 to discover [skills](skills/) directly. When releasing changes, bump the version in both the manifest and the [marketplace catalog](.github/plugin/marketplace.json).
+
 [dotnet-design-guidelines](skills/dotnet-design-guidelines/SKILL.md) helps agents design and review public .NET library APIs. It includes seven original offline checklists with links to the [Framework Design Guidelines on Microsoft Learn](https://learn.microsoft.com/en-us/dotnet/standard/design-guidelines/).
 
 ## Testing and quality
