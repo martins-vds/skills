@@ -1,0 +1,2 @@
+<!-- Stops MSBuild from importing the surrounding repository's settings into api_review.cs. -->
+<Project />

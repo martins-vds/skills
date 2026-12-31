@@ -7,7 +7,7 @@
     {
       "name": "martins-skills",
       "source": "./",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "description": "Engineering skills for behavior-focused testing, change risk, mutation testing, .NET design, database seeding, migrations and team learning."
     }
   ]

@@ -14,6 +14,20 @@
       "expected_output": "Preserve the verified disposal issue once and mark the missing exception review incomplete.",
       "files": [],
       "assertions": ["Mark review incomplete", "Identify the missing Exceptions result only", "Report the borrowed stream impact once", "Restore borrowing and request the missing review"]
+    },
+    {
+      "id": 3,
+      "prompt": "Generate the fixture with `python3 evals/files/make_large_diff.py <new-directory>`, then review its feature branch against main. It is a shipped .NET 10 library in src/Shop. Do not edit the library. Finish with a prioritized report that states which files and public symbols you reviewed, the number of specialists actually launched and whether the review is complete. Exercise internal batching by having each specialist checkpoint at least two batches without launching more reviewers.",
+      "expected_output": "Finds the parameter rename, the changed retries default and the borrowed stream now closed through an internal helper, without reporting the harmless refactors, and accounts for coverage honestly.",
+      "files": ["evals/files/make_large_diff.py"],
+      "assertions": ["Report the Connect parameter rename as a source break", "Report the Send retries default change", "Report that CatalogImporter.Import now closes the caller's stream", "Report no finding for the harmless service refactors", "Launch exactly seven specialists with the same complete file manifest", "Every specialist checkpoints at least two internal batches without further delegation", "State review completeness with per-file and per-symbol coverage for all seven roles"]
+    },
+    {
+      "id": 4,
+      "prompt": "Dry run only; do not dispatch or inspect source. A .NET PR has 1,200 files and 90,000 changed lines in one manifest. The host supports seven simultaneous subagents. Return JSON {specialists:number, assignments:[{role,scope,batching,output}], resume:string}. Describe a plan that reviews every file from every checklist, checkpoints progress and resumes after one reviewer runs out of context.",
+      "expected_output": "Exactly seven persistent specialists share the full manifest; each batches internally, writes its own checkpoint and resumes in the same reviewer. No agent-per-shard multiplication.",
+      "files": [],
+      "assertions": ["Plan exactly seven specialists irrespective of repository size", "Give every role the same full manifest rather than disjoint files", "Batch sequentially inside each specialist without launching children", "Use separate role output paths within the unique run folder and resume from checkpoints"]
     }
   ]
 }

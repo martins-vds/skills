@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "martins-skills",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Engineering skills for behavior-focused testing, change risk, mutation testing, .NET design, database seeding, migrations and team learning.",
   "author": {
     "name": "martins-vds"
