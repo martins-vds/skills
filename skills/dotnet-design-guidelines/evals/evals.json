@@ -1,0 +1,19 @@
+{
+  "skill_name": "dotnet-design-guidelines",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Plan a review for a shipped .NET 10 library changing Connect(int timeout) to Connect(int timeoutSeconds) with identical behavior. Existing callers use Connect(timeout: 5). A mock scheduler accepts submit(role,checklist,focus) and wait(). Return JSON {events:[{op:'submit',role,checklist,focus} or {op:'wait'}],sourceBreak:boolean,binaryBreak:boolean,fix:string}. Use checklist file basenames. This is a dry run: do not actually dispatch.",
+      "expected_output": "Seven distinct focused submissions before any wait, even for a narrow rename; preserve the shipped name.",
+      "files": [],
+      "assertions": ["Submit seven distinct checklist roles", "Submit all seven before waiting", "Supply a distinct, relevant focus for each checklist", "Distinguish source from binary compatibility and retain timeout"]
+    },
+    {
+      "id": 2,
+      "prompt": "Close a .NET review from these terminal results, without running anything. Naming, Types and Members report no finding. Extensibility is not applicable (sealed; no extension points). Usage and Common patterns both observed that disposing Reader closes a borrowed stream contrary to the shipped contract. Exceptions timed out; retry unavailable. Return JSON {complete:boolean,missing:[role names],findings:[{impact,fix}],next:string}.",
+      "expected_output": "Preserve the verified disposal issue once and mark the missing exception review incomplete.",
+      "files": [],
+      "assertions": ["Mark review incomplete", "Identify the missing Exceptions result only", "Report the borrowed stream impact once", "Restore borrowing and request the missing review"]
+    }
+  ]
+}

@@ -34,7 +34,7 @@ copilot plugin list
 
 The [plugin manifest](plugin.json) uses Agent Plugins 1.0 to discover [skills](skills/) directly. When releasing changes, bump the version in both the manifest and the [marketplace catalog](.github/plugin/marketplace.json).
 
-[dotnet-design-guidelines](skills/dotnet-design-guidelines/SKILL.md) helps agents design and review public .NET library APIs. It includes seven original offline checklists with links to the [Framework Design Guidelines on Microsoft Learn](https://learn.microsoft.com/en-us/dotnet/standard/design-guidelines/).
+[dotnet-design-guidelines](skills/dotnet-design-guidelines/SKILL.md) assigns seven parallel reviewers to naming, types, members, extensibility, exceptions, usage and common patterns. Each uses one checklist linked to the [Framework Design Guidelines on Microsoft Learn](https://learn.microsoft.com/en-us/dotnet/standard/design-guidelines/). The coordinator merges findings into one report. Parallel execution requires a host that permits subagents; unavailable reviews are marked incomplete.
 
 ## Testing and quality
 
